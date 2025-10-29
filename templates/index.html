@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotação Real para Dólar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #1976d2;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        main {
+            flex: 1;
+            max-width: 600px;
+            background: #fff;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        main h2 {
+            color: #1565c0;
+            margin-bottom: 1rem;
+        }
+        main p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        h3 {
+            color: #0d47a1;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .cotacao {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2e7d32;
+            background: #e8f5e9;
+            display: inline-block;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        footer {
+            background-color: #1976d2;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+        footer p {
+            opacity: 0.9;
+        }
+        .lastdate {
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>COTAÇÃO DO REAL PARA DÓLAR</h1>
+    </header>
+
+    <main>
+        <h2>Bem-vindo à página de cotação do Real para Dólar!</h2>
+        <p>Aqui você pode encontrar a cotação atual do Real em relação ao Dólar Americano.</p>
+
+        {% if cotacaoreal %}
+            <h3>Cotação Atual</h3>
+            <br>
+            <p class="cotacao">1 USD = {{ cotacaoreal }} BRL</p>
+            <br>
+            <p class="lastdate">Última atualização: {{ lastdate }}</p>
+        {% else %}
+            <p>Desculpe, não foi possível obter a cotação no momento. Por favor, tente novamente mais tarde.</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Cotação Real para Dólar</p>
+    </footer>
+</body>
+</html>
